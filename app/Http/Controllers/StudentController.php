@@ -44,7 +44,7 @@ class StudentController extends Controller
 
         Student::create($validated);
 
-        return redirect('/')->with('success', 'Student added successfully.');
+        return redirect()->route('students.index')->with('success', 'Student added successfully.');
     }
 
     public function show(Student $student)

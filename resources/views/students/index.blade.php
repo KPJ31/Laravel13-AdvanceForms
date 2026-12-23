@@ -7,12 +7,22 @@
         <div class="col-12">
             <div class="card shadow-sm border-0">
                 <div class="card-body p-4">
+                    @if (session('success'))
+                        <div class="alert alert-success">
+                            {{ session('success') }}
+                        </div>
+                    @endif
+
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
                         <div>
                             <h1 class="h3 mb-1">Students List</h1>
-                            <p class="text-muted mb-0">Student contact and enrollment details</p>
+                            <p class="text-muted mb-0">
+                                Student contact and enrollment details
+                            </p>
                         </div>
-                        <a href="{{ route('students.create') }}" class="btn btn-primary">Add student</a>
+                        <a href="{{ route('students.create') }}" class="btn btn-primary">
+                            Add student
+                        </a>
                     </div>
 
                     <div class="table-responsive">
@@ -30,36 +40,52 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @forelse (($students ?? collect()) as $student)
+                                @forelse ($students as $student)
                                     <tr>
-                                        <td>{{ $student->id }}</td>
-                                        <td>{{ $student->name }}</td>
-                                        <td>{{ $student->email }}</td>
-                                        <td>{{ $student->phone ?: '—' }}</td>
-                                        <td>{{ $student->course ?: '—' }}</td>
-                                        <td>{{ $student->gender ?: '—' }}</td>
+                                        <td>
+                                            {{ $student->id }}
+                                        </td>
+                                        <td>
+                                            {{ $student->name }}
+                                        </td>
+                                        <td>
+                                            {{ $student->email }}
+                                        </td>
+                                        <td>
+                                            {{ $student->phone ?: '—' }}
+                                        </td>
+                                        <td>
+                                            {{ $student->course ?: '—' }}
+                                        </td>
+                                        <td>
+                                            {{ $student->gender ?: '—' }}
+                                        </td>
                                         <td>
                                             <span class="badge {{ $student->is_active ? 'bg-success' : 'bg-secondary' }}">
                                                 {{ $student->is_active ? 'Active' : 'Inactive' }}
                                             </span>
                                         </td>
                                         <td class="text-nowrap">
-                                            @if (\Illuminate\Support\Facades\Route::has('students.show'))
-                                                <a href="{{ route('students.show', $student) }}" class="btn btn-sm btn-outline-primary">View</a>
-                                            @endif
-                                            @if (\Illuminate\Support\Facades\Route::has('students.edit'))
-                                                <a href="{{ route('students.edit', $student) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
-                                            @endif
-                                            <form action="{{ route('students.destroy', $student) }}" method="POST" class="d-inline">
+                                            <a href="{{ route('students.show', $student) }}" class="btn btn-sm btn-outline-primary">
+                                                View
+                                            </a>
+                                            <a href="{{ route('students.edit', $student) }}" class="btn btn-sm btn-outline-secondary">
+                                                Edit
+                                            </a>
+                                            <form action="{{ route('students.destroy', $student) }}" method="POST" class="d-inline" onsubmit="return confirm('Delete this student?')">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                    Delete
+                                                </button>
                                             </form>
                                         </td>
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="8" class="text-center text-muted py-4">No students to display.</td>
+                                        <td colspan="8" class="text-center text-muted py-4">
+                                            No students to display.
+                                        </td>
                                     </tr>
                                 @endforelse
                             </tbody>
