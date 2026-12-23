@@ -48,7 +48,7 @@
                             </div>
                             <div class="col-md-6">
                                 <label for="course" class="form-label">Course</label>
-                                <select id="course" name="course" class="form-select">
+                                <select id="course" name="course" class="form-select @error('course') is-invalid @enderror">
                                     <option value="">Select course</option>
                                     <option value="Computer Science" @selected(old('course', $student->course) == 'Computer Science')>Computer Science</option>
                                     <option value="Information Technology" @selected(old('course', $student->course) == 'Information Technology')>Information Technology</option>
@@ -56,7 +56,7 @@
                                     <option value="Accounting" @selected(old('course', $student->course) == 'Accounting')>Accounting</option>
                                     <option value="Engineering" @selected(old('course', $student->course) == 'Engineering')>Engineering</option>
                                 </select>
-                                @error('course') <div class="text-danger">{{ $message }}</div> @enderror
+                                @error('course') <div class="invalid-feedback d-block">{{ $message }}</div> @enderror
                             </div>
                             <div class="col-12">
                                 <label for="address" class="form-label">Address</label>

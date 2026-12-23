@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Student;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Storage;
 
 class StudentController extends Controller
@@ -34,9 +33,10 @@ class StudentController extends Controller
             'profile_picture' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'hobbies' => 'nullable|array',
             'hobbies.*' => 'in:Reading,Sports,Music,Art',
+            'is_active' => 'nullable|boolean',
         ]);
 
-        $validated['is_active'] = $request->has('is_active');
+        // $validated['is_active'] = $request->boolean('is_active');
 
         if ($request->hasFile('profile_picture')) {
             $validated['profile_picture'] = $request->file('profile_picture')->store('students', 'public');
@@ -70,9 +70,10 @@ class StudentController extends Controller
             'profile_picture' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'hobbies' => 'nullable|array',
             'hobbies.*' => 'in:Reading,Sports,Music,Art',
+            'is_active' => 'nullable|boolean',
         ]);
 
-        $validated['is_active'] = $request->has('is_active');
+        // $validated['is_active'] = $request->boolean('is_active');
 
         if ($request->hasFile('profile_picture')) {
             if ($student->profile_picture) {
