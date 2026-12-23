@@ -20,6 +20,7 @@ class Student extends Model
     ];
 
     protected $casts = [
+        'dob' => 'date',
         'hobbies' => 'array',
         'is_active' => 'boolean',
     ];
