@@ -37,8 +37,8 @@ class AuthorController extends Controller
         ]);
 
         $author->profile()->create([
-            'biography' => $validated['biography'] ?? null,
-            'website' => $validated['website'] ?? null,
+            'biography' => $validated['biography'],
+            'website' => $validated['website'],
         ]);
 
         return redirect()->route('authors.index')->with('success', 'Author added.');
@@ -53,7 +53,7 @@ class AuthorController extends Controller
 
     public function edit(Author $author)
     {
-        $author->load('profile');
+        // $author->load('profile');
 
         return view('authors.edit', compact('author'));
     }
@@ -75,8 +75,8 @@ class AuthorController extends Controller
         $author->profile()->updateOrCreate(
             ['author_id' => $author->id],
             [
-                'biography' => $validated['biography'] ?? null,
-                'website' => $validated['website'] ?? null,
+                'biography' => $validated['biography'],
+                'website' => $validated['website'],
             ]
         );
 
