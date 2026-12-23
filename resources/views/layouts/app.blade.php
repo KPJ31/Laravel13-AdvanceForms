@@ -5,10 +5,13 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
-        <title>Advanced Forms</title>
+        <title>@yield('title') | Advanced Forms</title>
 
         {{-- Bootstrap css cdn v6 --}}
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+
+        {{-- Manual CSS --}}
+        <link rel="{{ asset('assets/css/style.css') }}" href="style.css">
 
         <!-- Vite Hot Reload -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
