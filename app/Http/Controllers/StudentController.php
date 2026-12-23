@@ -23,7 +23,7 @@ class StudentController extends Controller
 
     public function store(Request $request)
     {
-        $validated = Validator::make($request->all(), [
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:students,email',
             'phone' => 'nullable|string|max:30',
@@ -34,7 +34,7 @@ class StudentController extends Controller
             'profile_picture' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'hobbies' => 'nullable|array',
             'hobbies.*' => 'in:Reading,Sports,Music,Art',
-        ])->validate();
+        ]);
 
         $validated['is_active'] = $request->has('is_active');
 
@@ -59,7 +59,7 @@ class StudentController extends Controller
 
     public function update(Request $request, Student $student)
     {
-        $validated = Validator::make($request->all(), [
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:students,email,' . $student->id,
             'phone' => 'nullable|string|max:30',
@@ -70,7 +70,7 @@ class StudentController extends Controller
             'profile_picture' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'hobbies' => 'nullable|array',
             'hobbies.*' => 'in:Reading,Sports,Music,Art',
-        ])->validate();
+        ]);
 
         $validated['is_active'] = $request->has('is_active');
 

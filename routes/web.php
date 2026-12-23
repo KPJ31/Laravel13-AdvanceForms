@@ -11,6 +11,6 @@ Route::post('/students', [StudentController::class, 'store'])->name('students.st
 Route::get('/students/{student}', [StudentController::class, 'show'])->name('students.show');
 
 Route::get('/students/{student}/edit', [StudentController::class, 'edit'])->name('students.edit');
-Route::post('/students/{student}', [StudentController::class, 'update'])->name('students.update');
+Route::put('/students/{student}', [StudentController::class, 'update'])->name('students.update');
 
 Route::delete('/students/{student}', [StudentController::class, 'destroy'])->name('students.destroy');
